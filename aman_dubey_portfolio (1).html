@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aman Dubey — Application Support Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #07091e;
+    --accent: #e8f462;
+    --accent2: #4ff0c4;
+    --pink: #ff6ec7;
+    --orange: #ff8c42;
+    --purple: #a78bfa;
+    --blue: #60a5fa;
+    --text: #f0ede6;
+    --text-muted: #7a809a;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  .orb { position: fixed; border-radius: 50%; filter: blur(130px); pointer-events: none; z-index: 0; }
+  .orb1 { width: 700px; height: 700px; background: rgba(78,240,196,0.07); top: -250px; right: -200px; }
+  .orb2 { width: 500px; height: 500px; background: rgba(232,244,98,0.05); bottom: 100px; left: -150px; }
+  .orb3 { width: 400px; height: 400px; background: rgba(255,110,199,0.05); top: 50%; left: 40%; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(7,9,30,0.75);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 4rem 5rem; max-width: 1200px; margin: 0 auto; }
+  .hero-inner { max-width: 820px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(78,240,196,0.1); border: 1px solid rgba(78,240,196,0.25);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 0.78rem; color: var(--accent2); letter-spacing: 0.08em; font-weight: 500;
+    margin-bottom: 2rem; animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent2); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1.0;
+    letter-spacing: -0.02em; margin-bottom: 1rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 .accent { color: var(--accent); }
+  .hero-sub { font-size: 1.1rem; color: var(--text-muted); max-width: 560px; margin-bottom: 2.5rem; font-weight: 300; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.75rem 1.75rem; border-radius: 8px; font-size: 0.9rem; font-weight: 500; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+  .btn-primary { background: var(--accent); color: var(--navy); }
+  .btn-primary:hover { background: #f0fc7a; transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--card-border); }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--card-border); animation: fadeUp 0.6s 0.4s ease both; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 700; line-height: 1; }
+  .stat-num.c1 { color: var(--accent2); }
+  .stat-num.c2 { color: var(--pink); }
+  .stat-num.c3 { color: var(--orange); }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; margin-top: 4px; }
+
+  /* LAYOUT */
+  .content-wrap { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+  .section-tag { font-size: 0.72rem; letter-spacing: 0.15em; color: var(--accent2); font-weight: 500; text-transform: uppercase; margin-bottom: 1rem; display: block; }
+  h2.section-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -0.02em; margin-bottom: 3rem; line-height: 1.1; }
+
+  /* ABOUT */
+  #about { padding: 6rem 0; border-top: 1px solid var(--card-border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p { color: var(--text-muted); margin-bottom: 1.25rem; font-weight: 300; font-size: 1.05rem; }
+  .contact-list { list-style: none; margin-top: 2rem; }
+  .contact-list li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--card-border); font-size: 0.9rem; }
+  .contact-list li:last-child { border-bottom: none; }
+  .contact-icon { width: 32px; height: 32px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-label { color: var(--text-muted); font-size: 0.75rem; }
+  .contact-value { color: var(--text); }
+
+  /* SKILLS */
+  #skills { padding: 6rem 0; border-top: 1px solid var(--card-border); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+  .skill-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 1.5rem; transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .skill-card.sk1::before { background: linear-gradient(90deg, var(--accent2), var(--blue)); }
+  .skill-card.sk2::before { background: linear-gradient(90deg, var(--pink), var(--purple)); }
+  .skill-card.sk3::before { background: linear-gradient(90deg, var(--orange), var(--accent)); }
+  .skill-card.sk4::before { background: linear-gradient(90deg, var(--blue), var(--accent2)); }
+  .skill-card.sk5::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+  .skill-card.sk6::before { background: linear-gradient(90deg, var(--accent), var(--orange)); }
+  .skill-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.07); }
+  .skill-card-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+  .skill-card h4 { font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .skill-card p { font-size: 0.88rem; color: var(--text); line-height: 1.5; }
+
+  /* PROJECTS */
+  #projects { padding: 6rem 0; border-top: 1px solid var(--card-border); }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .proj-card {
+    border-radius: 16px; padding: 2rem; position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .proj-card:hover { transform: translateY(-6px); }
+  .proj-card.p1 { background: linear-gradient(135deg, rgba(79,240,196,0.12) 0%, rgba(96,165,250,0.08) 100%); }
+  .proj-card.p2 { background: linear-gradient(135deg, rgba(255,110,199,0.12) 0%, rgba(167,139,250,0.08) 100%); }
+  .proj-card.p3 { background: linear-gradient(135deg, rgba(255,140,66,0.12) 0%, rgba(232,244,98,0.08) 100%); }
+  .proj-card.p4 { background: linear-gradient(135deg, rgba(167,139,250,0.12) 0%, rgba(96,165,250,0.08) 100%); }
+  .proj-card::after { content: ''; position: absolute; top: -60px; right: -60px; width: 160px; height: 160px; border-radius: 50%; opacity: 0.08; }
+  .proj-card.p1::after { background: var(--accent2); }
+  .proj-card.p2::after { background: var(--pink); }
+  .proj-card.p3::after { background: var(--orange); }
+  .proj-card.p4::after { background: var(--purple); }
+  .proj-number { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; opacity: 0.12; line-height: 1; margin-bottom: 0.5rem; }
+  .proj-card.p1 .proj-number { color: var(--accent2); }
+  .proj-card.p2 .proj-number { color: var(--pink); }
+  .proj-card.p3 .proj-number { color: var(--orange); }
+  .proj-card.p4 .proj-number { color: var(--purple); }
+  .proj-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .proj-title { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .proj-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.25rem; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.72rem; font-weight: 500; padding: 4px 10px;
+    border-radius: 100px; letter-spacing: 0.04em;
+  }
+  .tag-teal { background: rgba(79,240,196,0.15); color: var(--accent2); border: 1px solid rgba(79,240,196,0.25); }
+  .tag-pink { background: rgba(255,110,199,0.15); color: var(--pink); border: 1px solid rgba(255,110,199,0.25); }
+  .tag-orange { background: rgba(255,140,66,0.15); color: var(--orange); border: 1px solid rgba(255,140,66,0.25); }
+  .tag-purple { background: rgba(167,139,250,0.15); color: var(--purple); border: 1px solid rgba(167,139,250,0.25); }
+  .tag-blue { background: rgba(96,165,250,0.15); color: var(--blue); border: 1px solid rgba(96,165,250,0.25); }
+  .tag-lime { background: rgba(232,244,98,0.15); color: var(--accent); border: 1px solid rgba(232,244,98,0.25); }
+
+  /* EXPERIENCE */
+  #experience { padding: 6rem 0; border-top: 1px solid var(--card-border); }
+  .exp-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 2.5rem; position: relative; overflow: hidden;
+  }
+  .exp-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, var(--accent2), var(--pink), var(--accent)); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.5rem; }
+  .exp-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; }
+  .exp-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .exp-date { background: rgba(232,244,98,0.12); border: 1px solid rgba(232,244,98,0.2); color: var(--accent); font-size: 0.78rem; padding: 4px 12px; border-radius: 100px; font-weight: 500; white-space: nowrap; }
+  .exp-company { font-size: 0.85rem; color: var(--text-muted); }
+  .exp-client { display: inline-flex; align-items: center; gap: 6px; background: rgba(78,240,196,0.08); border: 1px solid rgba(78,240,196,0.2); color: var(--accent2); font-size: 0.8rem; padding: 4px 12px; border-radius: 100px; margin: 0.75rem 0 1.5rem; font-weight: 500; }
+  .exp-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 2rem; }
+  .exp-list li { font-size: 0.9rem; color: var(--text-muted); padding-left: 1rem; position: relative; line-height: 1.5; }
+  .exp-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent2); font-size: 0.75rem; top: 3px; }
+
+  /* EDUCATION */
+  #education { padding: 6rem 0; border-top: 1px solid var(--card-border); }
+  .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .edu-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 1.75rem; transition: all 0.25s; }
+  .edu-card:hover { transform: translateY(-4px); }
+  .edu-card.e1 { border-top: 2px solid var(--accent2); }
+  .edu-card.e2 { border-top: 2px solid var(--pink); }
+  .edu-card.e3 { border-top: 2px solid var(--orange); }
+  .edu-year { font-family: 'Syne', sans-serif; font-size: 0.72rem; letter-spacing: 0.1em; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .e1 .edu-year { color: var(--accent2); }
+  .e2 .edu-year { color: var(--pink); }
+  .e3 .edu-year { color: var(--orange); }
+  .edu-degree { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; line-height: 1.3; }
+  .edu-school { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+  .edu-score { font-size: 1.5rem; font-family: 'Syne', sans-serif; font-weight: 700; }
+  .e1 .edu-score { color: var(--accent2); }
+  .e2 .edu-score { color: var(--pink); }
+  .e3 .edu-score { color: var(--orange); }
+  .edu-score-label { font-size: 0.75rem; color: var(--text-muted); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--card-border); padding: 3rem 4rem; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .footer-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--accent); }
+  .footer-note { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    .content-wrap { padding: 0 1.5rem; }
+    .about-grid, .projects-grid, .edu-grid { grid-template-columns: 1fr; }
+    .exp-list { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem 1.5rem; }
+    .exp-meta { align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AD.</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Available for opportunities</div>
+    <h1>Aman<br><span class="accent">Dubey.</span></h1>
+    <p class="hero-sub">Application Support Engineer specialising in Windows-based applications, IIS deployments, SQL database management &amp; system monitoring — based in Mumbai, India.</p>
+    <div class="hero-cta">
+      <a href="mailto:aman152217@gmail.com" class="btn btn-primary">✉ Get in Touch</a>
+      <a href="#projects" class="btn btn-outline">See My Work ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num c1">8+</div><div class="stat-label">MONTHS EXP.</div></div>
+      <div><div class="stat-num c2">8.5</div><div class="stat-label">BSC CGPA</div></div>
+      <div><div class="stat-num c3">HDFC</div><div class="stat-label">CURRENT CLIENT</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="content-wrap">
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <span class="section-tag">↘ About Me</span>
+        <h2 class="section-title">Keeping systems<br>running <em style="font-style:italic;color:var(--accent);">smoothly.</em></h2>
+        <p>I'm an Application Support Engineer with hands-on experience supporting mission-critical Windows-based applications for enterprise clients in the insurance sector.</p>
+        <p>My work revolves around deploying applications on IIS, writing complex SQL queries, monitoring with AppDynamics, and ensuring system availability with minimal downtime.</p>
+        <p>I'm proficient in creating SOPs, managing user roles in SQL Server, performing manual testing during migrations, and proactively resolving incidents before they impact the business.</p>
+      </div>
+      <div class="about-contact">
+        <span class="section-tag">↘ Contact Details</span>
+        <ul class="contact-list">
+          <li><div class="contact-icon">✉</div><div><div class="contact-label">Email</div><div class="contact-value">aman152217@gmail.com</div></div></li>
+          <li><div class="contact-icon">📱</div><div><div class="contact-label">Phone</div><div class="contact-value">+91 98344 41886</div></div></li>
+          <li><div class="contact-icon">📍</div><div><div class="contact-label">Location</div><div class="contact-value">Mumbai, India</div></div></li>
+          <li><div class="contact-icon">🌐</div><div><div class="contact-label">Languages</div><div class="contact-value">Marathi · English · Hindi</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="content-wrap">
+    <span class="section-tag reveal">↘ Technical Skills</span>
+    <h2 class="section-title reveal">What I work with.</h2>
+    <div class="skills-grid">
+      <div class="skill-card sk1 reveal"><div class="skill-card-icon">🗄</div><h4>Programming</h4><p>SQL — complex queries, data retrieval, updates and analysis via SSMS</p></div>
+      <div class="skill-card sk2 reveal"><div class="skill-card-icon">🌐</div><h4>Web Servers</h4><p>IIS (Internet Information Services) — deployment, configuration, URL management</p></div>
+      <div class="skill-card sk3 reveal"><div class="skill-card-icon">🖥</div><h4>Operating Systems</h4><p>Windows Server 2003/2012/2022 &amp; Windows 10 Pro</p></div>
+      <div class="skill-card sk4 reveal"><div class="skill-card-icon">📊</div><h4>Database Management</h4><p>SQL Server &amp; SSMS — user roles, password resets, data integrity</p></div>
+      <div class="skill-card sk5 reveal"><div class="skill-card-icon">🔧</div><h4>App Support</h4><p>Deployment, Troubleshooting, Incident Management, System Monitoring</p></div>
+      <div class="skill-card sk6 reveal"><div class="skill-card-icon">📋</div><h4>Other Skills</h4><p>AppDynamics, Office 365, SOP Creation, URL Config, Leadership</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="content-wrap">
+    <span class="section-tag reveal">↘ Projects &amp; Work Showcase</span>
+    <h2 class="section-title reveal">Things I've built &amp; delivered.</h2>
+    <div class="projects-grid">
+
+      <div class="proj-card p1 reveal">
+        <div class="proj-number">01</div>
+        <div class="proj-icon">🏦</div>
+        <div class="proj-title">HDFC Life Insurance — IIS Application Management</div>
+        <div class="proj-desc">End-to-end deployment and maintenance of Windows-based insurance applications on IIS servers. Managed high-availability configurations, URL bindings, and app pool settings to ensure zero unplanned downtime for critical business workflows.</div>
+        <div class="proj-tags">
+          <span class="tag tag-teal">IIS</span>
+          <span class="tag tag-blue">Windows Server</span>
+          <span class="tag tag-lime">App Deployment</span>
+        </div>
+      </div>
+
+      <div class="proj-card p2 reveal">
+        <div class="proj-number">02</div>
+        <div class="proj-icon">📡</div>
+        <div class="proj-title">Real-Time API & Business Lead Monitoring</div>
+        <div class="proj-desc">Designed and implemented a monitoring workflow using AppDynamics to track live business leads and API health across multiple servers. Reduced mean-time-to-detect (MTTD) incidents significantly through proactive alerting and dashboard analysis.</div>
+        <div class="proj-tags">
+          <span class="tag tag-pink">AppDynamics</span>
+          <span class="tag tag-purple">API Monitoring</span>
+          <span class="tag tag-blue">Incident Mgmt</span>
+        </div>
+      </div>
+
+      <div class="proj-card p3 reveal">
+        <div class="proj-number">03</div>
+        <div class="proj-icon">🗃</div>
+        <div class="proj-title">SQL Data Management & Reporting System</div>
+        <div class="proj-desc">Developed a suite of complex SQL queries in SSMS to automate data retrieval, user role updates, and business reporting. Ensured data integrity across development, staging, and production environments while supporting multiple business teams.</div>
+        <div class="proj-tags">
+          <span class="tag tag-orange">SQL Server</span>
+          <span class="tag tag-lime">SSMS</span>
+          <span class="tag tag-orange">Data Integrity</span>
+        </div>
+      </div>
+
+      <div class="proj-card p4 reveal">
+        <div class="proj-number">04</div>
+        <div class="proj-icon">🚀</div>
+        <div class="proj-title">Server Migration — Manual Testing & Validation</div>
+        <div class="proj-desc">Led manual testing efforts during a critical server migration at HDFC Life. Coordinated with stakeholders across teams to validate functionality of all web application modules, documented test results, and created SOPs to streamline the post-migration support process.</div>
+        <div class="proj-tags">
+          <span class="tag tag-purple">Manual Testing</span>
+          <span class="tag tag-teal">SOP Creation</span>
+          <span class="tag tag-blue">Stakeholder Mgmt</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="content-wrap">
+    <span class="section-tag reveal">↘ Professional Experience</span>
+    <h2 class="section-title reveal">Where I've worked.</h2>
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Application Support Engineer</div>
+          <div class="exp-company" style="margin-top:4px;font-size:0.9rem;color:var(--text-muted);">Unistanz Software PVT LTD</div>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-date">Jun 2025 — Present</div>
+          <div class="exp-company">Mumbai, India</div>
+        </div>
+      </div>
+      <div class="exp-client">🏦 Client: HDFC Life Insurance</div>
+      <ul class="exp-list">
+        <li>Deployed and maintained Windows-based applications on IIS ensuring high availability and minimal downtime</li>
+        <li>Performed patching activities for application pages ensuring stability and security across environments</li>
+        <li>Monitored and troubleshot applications using AppDynamics, diagnosing and fixing performance issues</li>
+        <li>Actively monitored live business leads and performed API monitoring across multiple servers</li>
+        <li>Developed complex SQL queries in SSMS to retrieve, update, and analyse data per business requirements</li>
+        <li>Managed user data in SQL Server including updating roles, resetting passwords, maintaining data integrity</li>
+        <li>Performed manual testing of web applications during server migration, coordinating with stakeholders</li>
+        <li>Supported modification of VB pages and internal application URLs ensuring functional consistency</li>
+        <li>Created SOPs to enhance user understanding and streamline repetitive processes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="content-wrap">
+    <span class="section-tag reveal">↘ Education</span>
+    <h2 class="section-title reveal">Academic background.</h2>
+    <div class="edu-grid">
+      <div class="edu-card e1 reveal">
+        <div class="edu-year">2025 · Graduation</div>
+        <div class="edu-degree">BSC Computer Science</div>
+        <div class="edu-school">Thakur College of Science and Commerce, Mumbai</div>
+        <div class="edu-score">8.5 <span class="edu-score-label">CGPA</span></div>
+      </div>
+      <div class="edu-card e2 reveal">
+        <div class="edu-year">2022 · HSC 12th</div>
+        <div class="edu-degree">Higher Secondary Certificate</div>
+        <div class="edu-school">Kiran Patil Junior College, Mumbai</div>
+        <div class="edu-score">66% <span class="edu-score-label">Percentage</span></div>
+      </div>
+      <div class="edu-card e3 reveal">
+        <div class="edu-year">2020 · SSC 10th</div>
+        <div class="edu-degree">Secondary School Certificate</div>
+        <div class="edu-school">St. Augusthi High School, Mumbai</div>
+        <div class="edu-score">73% <span class="edu-score-label">Percentage</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Aman Dubey</div>
+  <div class="footer-note">Application Support Engineer · Mumbai, India · aman152217@gmail.com</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
